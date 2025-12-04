@@ -14,108 +14,85 @@
 
 ---
 
-🐦 Flappy Bird com Inteligência Artificial (NEAT + Python)
+# 🐦 Flappy Bird NEAT Agent
 
-Este projeto é uma recriação do clássico Flappy Bird, desenvolvido em Python com a biblioteca Pygame, e com suporte a Inteligência Artificial via NEAT (NeuroEvolution of Augmenting Topologies).
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pygame](https://img.shields.io/badge/Pygame-2.6.1-2D4D46?style=for-the-badge&logo=pygame&logoColor=white)
+![NEAT](https://img.shields.io/badge/AI-NEAT-FF6F00?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-A IA é capaz de aprender a jogar sozinha, evoluindo a cada geração até superar a pontuação humana.
-O jogador também pode escolher jogar manualmente.
+> Uma aplicação prática de **Neuroevolução de Topologias Aumentadas (NEAT)** desenvolvida para criar um agente capaz de aprender a jogar Flappy Bird de forma autónoma, superando a performance humana.
 
-🚀 Funcionalidades
+![Demo do Projeto](assets/demo.gif)
 
-🎮 Modo Jogador – você controla o pássaro com a barra de espaço.
+## 🧠 Sobre o Projeto
 
-🤖 Modo Treinar IA – populações de pássaros são treinadas usando NEAT.
+Este projeto não é apenas uma recriação de um jogo clássico, mas um estudo de caso em **Aprendizagem por Reforço** e **Algoritmos Genéticos**. Diferente de scripts pré-programados, a IA aqui inicia o seu ciclo sem qualquer conhecimento prévio das regras do jogo.
 
-👀 Modo Assistir IA – carrega um modelo treinado (best.pkl) e deixa a IA jogar sozinha.
+Através de gerações sucessivas, o algoritmo:
+1.  Gera uma população de redes neurais aleatórias.
+2.  Testa cada indivíduo no ambiente do jogo.
+3.  Seleciona os melhores desempenhos (baseado na distância percorrida).
+4.  Aplica **crossover** e **mutação** para criar a próxima geração.
 
-📊 HUD Profissional – exibe pontuação, geração, número de pássaros vivos e melhor pontuação histórica.
+## ⚙️ Arquitetura da Rede Neural
 
-🔊 Sons e Gráficos – gameplay fiel ao original.
+O "cérebro" de cada pássaro é uma **Rede Neural FeedForward** que toma decisões em tempo real (30 vezes por segundo).
 
+### Entradas (Inputs)
+A rede recebe 3 dados sensoriais do ambiente:
+1.  **Posição Y do Pássaro:** A altura atual do agente.
+2.  **Distância Topo:** Distância vertical entre o pássaro e o cano superior.
+3.  **Distância Base:** Distância vertical entre o pássaro e o cano inferior.
 
-## 📂 Estrutura do Projeto
+### Função de Ativação & Saída
+* **Ativação:** A rede processa os inputs através de camadas ocultas (evoluídas dinamicamente).
+* **Saída (Output):** Um único neurónio que utiliza uma função tangente hiperbólica (`tanh`). Se o valor for `> 0.5`, o pássaro salta.
+
+### Função de Fitness (Recompensa)
+Para guiar a evolução, o "fitness" (aptidão) é calculado da seguinte forma:
+* **+0.1 ponto** por cada frame que o pássaro sobrevive (incentiva a sobrevivência).
+* **+10 pontos** por cada cano ultrapassado (incentiva o progresso).
+* **-1 ponto** ao colidir (penaliza o erro).
+
+## 🚀 Instalação e Execução
+
+### Pré-requisitos
+* Python 3.10 ou superior
+
+### Passo a Passo
+
+### 1. **Clone o repositório**
+   ```bash
+   git clone [https://github.com/BeiruthDEV/flappy-bird-neat-agent.git](https://github.com/BeiruthDEV/flappy-bird-neat-agent.git)
+   cd flappy-bird-neat-agent
+   ```
+
+### 2. Instale as dependências
 ```bash
-FlappyBird/
-│── main.py              # Ponto de entrada (menu principal)
-│── ai.py                # Treinamento e execução da IA (NEAT)
-│── game.py              # Classes do jogo (Pássaro, Cano, Chão, HUD)
-│── config.txt           # Configurações do NEAT
-│── best.pkl             # Modelo treinado salvo (gerado após treino)
-│── assets/              # Imagens, sons e fontes
-│── README.md            # Este arquivo
+pip install -r requirements.txt
+# Ou manualmente: pip install pygame neat-python
 ```
 
-## ⚙️ Instalação
-1. Clone o repositório
-
+3. Execute o projeto
 ```bash
-git clone https://github.com/BeiruthDEV/Flappy-bird-em-Python-Intelig-ncia-Artificial-e-Machine-Learning
-cd flappybird-ia
+python src/main.py
 ```
+Modo,Descrição
+Jogar (Humano),Teste as suas habilidades manualmente (Barra de Espaço para pular).
+Treinar IA,Inicia o processo evolutivo do zero. Você verá a população evoluir em tempo real. O melhor genoma será salvo automaticamente em models/best.pkl.
+Assistir IA,Carrega o modelo treinado (best.pkl) e demonstra o desempenho máximo alcançado pela rede neural.
 
-2. Crie um ambiente virtual (opcional, mas recomendado)
-python -m venv venv
+## 🛠️ Tecnologias Utilizadas
+Linguagem: Python
 
-Ativar:
+Motor Gráfico: Pygame (Renderização e física)
 
-Windows (VsCode)
-```bash
-.\venv\Scripts\Activate
-```
+Inteligência Artificial: neat-python (Implementação do algoritmo genético)
 
-Linux / Mac
-```bash
-source venv/bin/activate
-```
+## 📈 Resultados Observados
+Normalmente, a IA atinge um estado "invencível" por volta da geração 10 a 20, dependendo da configuração de mutação definida em config.txt.
 
-3. Instale as dependências
-pip install pygame neat-python
+## Autor
+Matheus Beiruth Desenvolvido como parte da disciplina de Inteligência Artificial e Machine Learning (Engenharia de Software - Universidade de Vassouras).
 
-
-▶️ Como Rodar
-
-Sempre execute o main.py
-
-No menu inicial, escolha:
-
-Jogar (Humano) → controle com barra de espaço
-
-Treinar IA → roda várias gerações e salva o melhor modelo em best.pkl
-
-Assistir IA → usa o best.pkl salvo para jogar automaticamente
-
-
-
-🧠 Treinamento da IA
-
-O algoritmo NEAT cria uma população inicial de redes neurais.
-
-A cada geração, os melhores pássaros (maior pontuação) são usados para reproduzir novas redes.
-
-Depois de algumas gerações, a IA consegue jogar de forma estável.
-
-O melhor genome é salvo em best.pkl.
-
-
-🖼️ Demonstração
-
-## 🖼️ Demonstração
-![Gameplay](assets/demo.gif)
-
-
-👨‍💻 Tecnologias
-
-Python 3.11+
-
-Pygame
- – gráficos e sons
-
-NEAT-Python
- – IA evolutiva
-
-
-📜 Licença
-
-Este projeto foi desenvolvido para fins educacionais.
-Você pode usá-lo livremente, mas dê os créditos.
